@@ -1,23 +1,48 @@
-# Holocyte Software Development SOP
+# Software Development Handbook
 
-This directory holds **Holocyte's organizational Software Development Handbook** — a methodology-centric, continuously-iterated guide and Standard Operating Procedure (SOP) for building software and running large projects. Its job is to make development **quality, efficiency, and consistency** repeatable, and to let an unfamiliar team member (human or AI agent) **take over work from the artifacts alone**.
+*A methodology for building solid software — from first principles to ship — at any project size, by humans and AI agents together.*
 
-## What's here
+**Author & copyright:** © 2026 **Tocvic Meng**. Released under the **[MIT License](LICENSE)** — you are free to use, adapt, and share it; attribution is appreciated.
 
-| File / folder | Purpose |
+---
+
+## Who this is for, and why
+
+This handbook is written for **fresh coders who want to build a relatively complex project** — the moment when ad-hoc habits stop scaling and *method* starts to matter. That is exactly the right time to read it.
+
+It distills **hard-won experience from real, completed projects** into a reusable development process — the principles, the build loop, the quality gates, and the discipline that keep a growing codebase correct, economical, and trustworthy. The goal is simple: let you **learn from lessons already paid for**, instead of rediscovering each one the expensive way.
+
+It is **methodology-centric** (process and principles, not any one language or framework), it **scales** from a weekend script to a governed, safety-critical build, and it is written to pass its own **takeover test** — a newcomer should be able to pick up a project, and this method, from the documents alone.
+
+## Read it
+
+| Format | File |
 |---|---|
-| **`Software_Development_Handbook.md`** | The Handbook itself — the canonical methodology + SOP. Read this. |
-| **`templates/`** | Copy-paste artifacts the Handbook refers to (Constitution, ADR, node spec, gate log, milestone handover, node handoff, doc-consistency audit, dashboard). Start every project by copying these. |
-| **`CHANGELOG.md`** | The living-SOP version history. The Handbook is versioned (SemVer); amendments are governed (see the Handbook's final chapter). |
-| **`_working/`** | Working inputs used to build this SOP (e.g. the reusable-methodology brief distilled from completed projects). Not part of the SOP itself; kept for provenance. |
+| Markdown (source of truth) | [`Software_Development_Handbook.md`](Software_Development_Handbook.md) |
+| PDF (print / offline) | [`Software_Development_Handbook.pdf`](Software_Development_Handbook.pdf) |
+| HTML (self-contained, clickable contents) | [`Software_Development_Handbook.html`](Software_Development_Handbook.html) |
+
+**New here?** Start with **Part 0 — Orientation**; it ends with *"Your first work-node, end to end"* — a single worked pass through the whole method before any theory.
+
+## What's in the repo
+
+| Path | Purpose |
+|---|---|
+| `Software_Development_Handbook.md` / `.pdf` / `.html` | the Handbook — 30 chapters across 9 parts |
+| `templates/` | copy-paste artifacts to start a project: Constitution, ADR, node spec, gate log, node handoff, milestone handover, cross-document audit, dashboard |
+| `CHANGELOG.md` | the living-document version history (SemVer) |
+| `_working/` | provenance + the stylesheets used to render the PDF/HTML |
 
 ## How to use it
 
-- **New to a project?** Read Handbook **Part 0 (Orientation)** — it ends with *"Your first work-node, end to end,"* a single worked pass through the whole loop before any theory.
-- **Starting a project?** Set the **rigor profile** (Handbook §0.3, the scaling dial), copy the relevant `templates/`, and follow the per-node cadence (Part III).
-- **Looking something up?** The Handbook's Part IX is reference — methodology patterns, pitfalls, per-profile checklists, glossary, templates index.
+1. **Set the rigor dial** (Handbook §0.3) for your project's size and failure cost — *Solo / Small / Large-Critical*. Every chapter tells you what to turn on at each weight, so the method never becomes ceremony.
+2. **Copy the templates** you need from `templates/`.
+3. **Run the per-node loop** (Part III): *build → gates → independent audit → record → commit → next.*
 
-## Status
+## A living document
 
-- **Version 1.0** (see `CHANGELOG.md`). This is the first organizational edition: it fuses a mature general software-methodology handbook with the reusable methodologies proven on a recently-completed large, governed, AI-assisted project.
-- **Living document.** It is expected to grow with every project. Proposed changes follow the governance rule in the Handbook's final chapter (versioned, with rationale; a clarification that merely records existing practice is labelled as such).
+This handbook is meant to grow. It is versioned with SemVer (see [`CHANGELOG.md`](CHANGELOG.md)); after each project, a short retrospective adds what was learned. Suggestions, corrections, and improvements are welcome.
+
+---
+
+> © 2026 **Tocvic Meng** · MIT License · written so the next person — maybe you — can build something complex and hand it on.

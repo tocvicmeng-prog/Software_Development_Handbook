@@ -9,6 +9,13 @@ Amendments are **governed** (Handbook, final chapter): each entry states *what c
 
 ---
 
+## [1.0.1] — 2026-06-23 — Public release (MIT)
+
+- Published as a **public, MIT-licensed** repository authored by **Tocvic Meng**. Added `LICENSE` (MIT, © 2026 Tocvic Meng).
+- Reframed `README.md` as a public front door: who it is for (fresh coders building a relatively complex project), the purpose (learn from experience already paid for, at the right time), author/copyright, and license. No change to the Handbook's methodology content.
+
+---
+
 ## [1.0.0] — 2026-06-23 — First organizational edition
 
 **Summary.** Fused a mature general software-development methodology handbook (the prior *Developer's Handbook*, 28 chapters) with the reusable methodologies proven on a recently-completed large, governed, AI-assisted project, after an independent four-role evaluation (Scientific Advisor, Architect, Dev-Orchestrator, Scientific Coder).
