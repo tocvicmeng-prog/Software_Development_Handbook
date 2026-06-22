@@ -1,0 +1,61 @@
+:root { --accent:#2b5a7a; --ink:#1b1b1b; --rule:#d8e0e6; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: Georgia, Cambria, "Times New Roman", serif;
+  font-size: 17px; line-height: 1.66; color: var(--ink);
+  background: #fbfcfd; margin: 0; padding: 0 22px 90px;
+}
+/* centered reading column; full-width elements still cap at the column */
+body > * { max-width: 880px; margin-left: auto; margin-right: auto; }
+
+h1, h2, h3, h4 { font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; color:#0b2030; line-height:1.24; }
+h1 { font-size: 2em; border-bottom: 3px solid var(--accent); padding-bottom:.2em; margin: 2.3em auto .7em; }
+h1:first-of-type { font-size: 2.45em; margin-top: 1.1em; }
+h2 { font-size: 1.42em; border-bottom:1px solid var(--rule); padding-bottom:.15em; margin:1.9em auto .55em; }
+h3 { font-size: 1.16em; margin:1.5em auto .4em; }
+h4 { font-size: 1.02em; margin:1.2em auto .3em; }
+p { margin:.7em auto; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+strong { color:#10202b; }
+code { font-family: ui-monospace, Consolas, "Liberation Mono", monospace; font-size:.85em; background:#eef2f5; padding:.08em .35em; border-radius:4px; }
+pre {
+  font-family: ui-monospace, Consolas, "Liberation Mono", monospace;
+  font-size: 12.5px; line-height: 1.42; background:#f4f7f9; color:#16242e;
+  border:1px solid #dde5ea; border-radius:8px; padding:14px 16px;
+  overflow-x:auto; margin:1.1em auto;
+}
+pre code { background:none; padding:0; font-size:inherit; }
+table { border-collapse:collapse; width:100%; font-size:.82em; margin:1.1em auto; display:block; overflow-x:auto; }
+th, td { border:1px solid #cfd8de; padding:7px 10px; text-align:left; vertical-align:top; }
+th { background:#eaf1f5; font-family:"Segoe UI", Arial, sans-serif; }
+tr:nth-child(even) td { background:#f6f9fb; }
+blockquote { border-left:4px solid var(--accent); background:#eef5fa; margin:1.1em auto; padding:.6em 1.1em; border-radius:0 6px 6px 0; }
+blockquote p { margin:.3em 0; }
+hr { border:none; border-top:1px solid var(--rule); margin:1.7em auto; }
+ul, ol { margin:.5em auto .8em; padding-left:1.5em; }
+li { margin:.25em 0; }
+:target { background:#fff6da; scroll-margin-top: 14px; }
+
+/* the generated TOC, styled as a Contents panel */
+nav#TOC {
+  background:#fff; border:1px solid var(--rule); border-radius:10px;
+  padding:16px 22px 20px; margin:1.8em auto 2.2em;
+  font-family:"Segoe UI", Arial, sans-serif; font-size:.9em;
+  box-shadow:0 1px 3px rgba(20,40,60,.06);
+}
+nav#TOC::before { content:"Contents"; display:block; font-weight:700; font-size:1.2em; color:#0b2030; margin-bottom:.55em; }
+nav#TOC ul { list-style:none; padding-left:1.05em; margin:.15em 0; }
+nav#TOC > ul { padding-left:0; columns: 2; column-gap: 32px; }
+nav#TOC li { margin:.12em 0; break-inside: avoid; }
+nav#TOC a { color:#2a3b46; }
+nav#TOC > ul > li > a { font-weight:700; color:#0b2030; }
+
+/* the document's own manual contents list is redundant with the generated one — hide it */
+#table-of-contents, #table-of-contents + ul { display:none; }
+
+@media (max-width: 700px) {
+  body { font-size:16px; padding:0 14px 70px; }
+  nav#TOC > ul { columns: 1; }
+}

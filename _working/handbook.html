@@ -1,0 +1,1799 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Holocyte Software Development Handbook &amp; SOP</title>
+  <style>
+
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+  <style type="text/css">@page { size: A4; margin: 16mm 15mm 18mm 15mm; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body {
+font-family: Georgia, Cambria, "Times New Roman", serif;
+font-size: 10.5pt; line-height: 1.5; color: #1b1b1b;
+margin: 0; max-width: none;
+}
+h1, h2, h3, h4 {
+font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+line-height: 1.22; color: #0b2030; font-weight: 600;
+}
+
+h1 {
+font-size: 21pt; margin: 0 0 .5em 0; padding-bottom: .18em;
+border-bottom: 2.5px solid #2b5a7a; page-break-before: always;
+}
+h1:first-of-type { page-break-before: avoid; }
+h2 {
+font-size: 14.5pt; margin: 1.5em 0 .5em 0; padding-bottom: .12em;
+border-bottom: 1px solid #cfd9e1; page-break-after: avoid;
+}
+h3 { font-size: 12pt; margin: 1.15em 0 .4em 0; page-break-after: avoid; }
+h4 { font-size: 10.8pt; margin: 1em 0 .3em 0; page-break-after: avoid; }
+p { margin: .5em 0; orphans: 2; widows: 2; }
+a { color: #1d5e86; text-decoration: none; }
+strong { color: #11212c; }
+em { color: #2a2a2a; }
+code {
+font-family: Consolas, "SFMono-Regular", "Liberation Mono", monospace;
+font-size: 8.8pt; background: #f1f4f6; padding: .04em .3em; border-radius: 3px;
+}
+pre {
+font-family: Consolas, "Liberation Mono", monospace;
+font-size: 8.2pt; line-height: 1.3; background: #f6f8fa;
+border: 1px solid #dde3e8; border-radius: 5px; padding: 8px 10px;
+white-space: pre; overflow: visible; page-break-inside: avoid; margin: .7em 0;
+}
+pre code { background: none; padding: 0; font-size: inherit; border-radius: 0; }
+table {
+border-collapse: collapse; width: 100%; font-size: 9pt;
+margin: .8em 0; page-break-inside: avoid;
+}
+th, td { border: 1px solid #c8d2da; padding: 4px 7px; text-align: left; vertical-align: top; }
+th { background: #eaf0f4; font-family: "Segoe UI", Arial, sans-serif; font-size: 8.8pt; }
+tr:nth-child(even) td { background: #fafbfc; }
+blockquote {
+border-left: 3px solid #2b5a7a; background: #f4f8fb;
+margin: .7em 0; padding: .45em .9em; color: #213039; page-break-inside: avoid;
+}
+blockquote p { margin: .25em 0; }
+hr { border: none; border-top: 1px solid #e1e7eb; margin: 1.1em 0; }
+ul, ol { margin: .4em 0 .6em 0; padding-left: 1.45em; }
+li { margin: .18em 0; }
+
+h1:first-of-type { font-size: 25pt; border-bottom-width: 3px; margin-top: .2em; }
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Holocyte Software Development Handbook &amp; SOP</h1>
+</header>
+<h1 id="the-holocyte-software-development-handbook-sop">The Holocyte
+Software Development Handbook &amp; SOP</h1>
+<p><strong>A methodology for building solid software — from first
+principles to ship — at any project size, by humans and AI agents
+together.</strong></p>
+<p><code>Version 1.0.0 · 2026-06-23 · living document (see Ch. 30, Governing this SOP)</code></p>
+<hr />
+<blockquote>
+<p><strong>What this is.</strong> A reusable, methodology-centric guide
+and Standard Operating Procedure. It is not a tutorial for a language or
+a framework; it is the <em>process</em> by which we turn an intent into
+software that is correct, economical, secure, and trustworthy — and that
+another person can take over. It is deliberately technology-neutral:
+tools change, the method does not.</p>
+<p><strong>What it is for.</strong> 1. <strong>Quality, efficiency,
+consistency</strong> — the same disciplined loop on every project, so
+outcomes don’t depend on who happened to build it. 2.
+<strong>Takeover</strong> — an unfamiliar team member (or a fresh AI
+agent) can resume work from the written artifacts alone. This is the
+Handbook’s single hardest test, and its definition of done for
+documentation. 3. <strong>Scale in both directions</strong> — the same
+method dials down to a weekend script and up to a governed,
+safety-critical, multi-month build.</p>
+<p><strong>How to read it.</strong> Part 0 orients you and ends with one
+worked pass through the whole loop. Part I states the invariants that
+never bend. Parts II–IV are the spine you execute. Parts V–VII are
+discipline and delivery. Part VIII shows the method at three sizes. Part
+IX is reference. Read Part 0 once; consult the rest.</p>
+</blockquote>
+<hr />
+<h2 id="table-of-contents">Table of contents</h2>
+<p><strong>PART 0 — ORIENTATION</strong> - 0.1 Who this is for, and the
+takeover test - 0.2 Why you need a method: the cost curve - 0.3 The
+scaling dial — match rigor to the project - 0.4 The cycle on one page -
+0.5 Your first work-node, end to end</p>
+<p><strong>PART I — INVARIANTS (the things that never bend)</strong> -
+1. Six dimensions of good software - 2. Principles of structural design
+- 3. Honesty-first engineering - 4. Governance and precedence - 5.
+Independence and adversarial verification</p>
+<p><strong>PART II — PLAN BEFORE YOU CODE</strong> - 6. Requirements and
+traceability - 7. The four-document foundation and the single source of
+truth - 8. Architecture and design discipline - 9. Multi-lens design
+review - 10. Estimation, economy, and model-tier selection - 11. Risk is
+the steering wheel</p>
+<p><strong>PART III — THE BUILD LOOP (the execution spine)</strong> -
+12. The work-node lifecycle and the locked cadence - 13. Compose, don’t
+edit: byte-identity discipline - 14. Build in waves over the dependency
+graph - 15. Built is not validated: honest status</p>
+<p><strong>PART IV — VERIFY &amp; SHIP</strong> - 16. Quality gates: the
+verification ladder - 17. Testing, including mutation-confirmed guards -
+18. Adversarial verification and synthesis - 19. Version control and
+review-as-a-gate - 20. Continuous integration and delivery</p>
+<p><strong>PART V — BUILD DISCIPLINE (craft reference)</strong> - 21.
+Coding standards and craftsmanship - 22. File zones and the frozen set -
+23. Security by design - 24. Error handling, logging, and
+observability</p>
+<p><strong>PART VI — AI-ASSISTED DELIVERY (the modern
+multiplier)</strong> - 25. Agent orchestration and explicit roles - 26.
+Model-tier economy - 27. Context budget and milestone handover</p>
+<p><strong>PART VII — KNOWLEDGE, MEASUREMENT &amp;
+DOCUMENTATION</strong> - 28. Measurements that matter - 29. The
+documentation lifecycle and the takeover test - (Annex K) Knowledge base
+— for knowledge-intensive projects only</p>
+<p><strong>PART VIII — SCALING THE METHOD</strong> - The lifecycle at
+three weights; per-profile matrices</p>
+<p><strong>PART IX — REFERENCE</strong> - Methodology patterns ·
+Implementation patterns · Common pitfalls · Per-profile quick-start
+checklists · Templates index · Glossary · Tool categories - 30.
+Governing this SOP (how the Handbook itself iterates)</p>
+<h1 id="part-0-orientation">PART 0 — ORIENTATION</h1>
+<h2 id="who-this-is-for-and-the-takeover-test">0.1 Who this is for, and
+the takeover test</h2>
+<p>This Handbook serves two readers and asks one thing of every artifact
+it produces.</p>
+<ul>
+<li><strong>The builder</strong> — whoever (or whatever) writes the
+code: a solo developer, a team member, or an AI coding agent under an
+orchestrator. They need the loop, the gates, and the checklists.</li>
+<li><strong>The steward</strong> — whoever owns the project’s health: a
+lead, an architect, an orchestrator. They need the governance, the
+audit, the scaling dial, and the status.</li>
+</ul>
+<p><strong>The takeover test</strong> is the bar the whole method is
+tuned to clear:</p>
+<blockquote>
+<p><em>Could a competent person who has never seen this project become
+productive — find the current state, the next task, the rules, and the
+reasons — from the written artifacts alone, without interrupting
+anyone?</em></p>
+</blockquote>
+<p>If yes, the project is healthy. If no, the gap you found is the most
+important thing to fix. Every practice below is justified, in the end,
+by whether it makes takeover possible. (This is also why the method is
+friendly to AI agents: an agent is <em>always</em> a fresh
+takeover.)</p>
+<h2 id="why-you-need-a-method-the-cost-curve">0.2 Why you need a method:
+the cost curve</h2>
+<p>A defect costs more to fix the later it is found. A wrong assumption
+caught in a requirements review costs a conversation; the same
+assumption caught in production costs an incident, a hotfix, a
+post-mortem, and trust. Plotted against time, the cost of fixing a
+problem rises steeply — often by an order of magnitude per phase.</p>
+<p>Every practice in this Handbook is one of two moves against that
+curve:</p>
+<ol type="1">
+<li><strong>Push discovery left</strong> — find the problem earlier (a
+review, a type, a test, a gate) where it is cheap.</li>
+<li><strong>Bound the blast radius</strong> — when something is wrong,
+make sure it can only damage a little (a contract, a trust boundary, a
+frozen interface, a fail-closed default).</li>
+</ol>
+<p>Two themes run through everything and are worth stating as
+commitments:</p>
+<ul>
+<li><strong>Economy.</strong> Over-engineering is a defect, not a
+virtue. Effort is finite; spend it where the decision value exceeds the
+cost. A method that adds ceremony without reducing risk or cost has
+failed its own test.</li>
+<li><strong>Security and robustness.</strong> Assume hostile input and
+partial failure. The cheapest security is designed-in at a boundary; the
+cheapest robustness is a system that fails loudly and closed.</li>
+</ul>
+<blockquote>
+<p><strong>A method is not bureaucracy.</strong> Bureaucracy adds steps
+that protect the process; a method adds steps that reduce risk or cost.
+If a step does neither at your project’s size, the <strong>scaling
+dial</strong> (next) tells you to turn it off.</p>
+</blockquote>
+<h2 id="the-scaling-dial-match-rigor-to-the-project">0.3 The scaling
+dial — match rigor to the project</h2>
+<p>The single most common failure of a methodology is being applied at
+the wrong weight: heavyweight ceremony on a throwaway script, or no
+discipline on a system that can hurt someone. So before anything else,
+<strong>set the dial.</strong> Classify the project on two axes:</p>
+<ul>
+<li><strong>Failure cost</strong> — what happens when it’s wrong?
+<em>Cosmetic</em> (a annoyance) → <em>Costly</em> (lost money/time/data)
+→ <em>Critical</em> (safety, irreversibility, regulatory, scientific
+truth).</li>
+<li><strong>Change pressure / lifespan</strong> — <em>Throwaway</em>
+(used once) → <em>Living</em> (maintained, extended, handed over).</li>
+</ul>
+<p>These select a <strong>rigor profile</strong>. The profile is not
+advice; it <em>mechanically selects which gates, documents, and review
+lenses turn on.</em> Every chapter carries a
+<strong><code>▸ Dial</code></strong> note telling you what it looks like
+at each weight.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Profile</th>
+<th>Typical project</th>
+<th>What turns on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Solo</strong></td>
+<td>a script, a spike, a one-person tool</td>
+<td>the loop + the gates you can run locally; one short combined
+Constitution+Architecture note; a TODO dashboard; self-review +
+mutation-check the risky parts. Skip formal independent audit, waves,
+byte-identity.</td>
+</tr>
+<tr>
+<td><strong>Small</strong></td>
+<td>a maintained product, a small team</td>
+<td>the four documents (lightweight); the full per-node cadence with
+<strong>self</strong>-audit; reviewer≠author on protected code; waves
+where parallelism pays; honesty gates linted; milestone handovers.</td>
+</tr>
+<tr>
+<td><strong>Large / Critical</strong></td>
+<td>governed, safety/▸truth-critical, multi-month, multi-agent</td>
+<td>everything: governance-as-code with Articles compiled to gates; the
+machine-readable single source of truth; <strong>independent</strong>
+verifier≠author audit recorded and enforced; mutation-confirmed guards;
+composition/byte-identity every increment; counted milestone sign-offs;
+multi-lens review + adversarial verification; cross-document consistency
+audits.</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Rule:</strong> set the profile in the project’s Constitution
+on day one, and re-evaluate it at each milestone. <em>Raising</em> the
+dial mid-project is normal as stakes grow; <em>lowering</em> it requires
+a recorded decision.</p>
+</blockquote>
+<h2 id="the-cycle-on-one-page">0.4 The cycle on one page</h2>
+<p>Everything in Parts III–IV is one loop, run on one small unit of work
+(a <strong>work-node</strong>) at a time. Pin this to the wall.</p>
+<pre><code>            ┌───────────────────────────────────────────────────────────┐
+            │   PLAN (once per project, then per milestone)              │
+            │   requirements → 4 documents over 1 source of truth →      │
+            │   architecture → multi-lens review → risk-first wave plan  │
+            └───────────────────────────┬───────────────────────────────┘
+                                        │  one work-node at a time
+                                        ▼
+   ┌─────────────────────────  THE LOCKED CADENCE  ──────────────────────────┐
+   │                                                                          │
+   │   build  →  mechanizable gates  →  independent audit  →  record  →       │
+   │   mark GATES-PASSED  →  commit  →  next node                             │
+   │      │            │                    │                                 │
+   │      │            │                    └─ verifier ≠ author; adversarial; │
+   │      │            │                       mutation-confirmed guards       │
+   │      │            └─ tests · lint · types · honesty linter · precondition │
+   │      │               (upstream passed) · byte-identity of the frozen set  │
+   │      └─ compose frozen units, never edit them                            │
+   │                                                                          │
+   │   if a gate fails → fix → re-run (≤ 3 rounds, then escalate to REDESIGN) │
+   └──────────────────────────────────────────────────────────────────────────┘
+                                        │  nodes complete a wave
+                                        ▼
+            ┌───────────────────────────────────────────────────────────┐
+            │   MILESTONE SIGN-OFF (counted checklist) → then VALIDATE    │
+            │   built ≠ validated: acceptance closes the loop            │
+            └───────────────────────────────────────────────────────────┘</code></pre>
+<p>Three properties make this loop trustworthy, and they are the
+Handbook’s spine: - <strong>It is gated</strong> — a node cannot advance
+until mechanical checks pass (Ch. 16). - <strong>It is
+independent</strong> — the verifier is not the author, and the guards
+are proven able to fail (Ch. 5, 17, 18). - <strong>It is
+monotonic</strong> — new work composes frozen work and never edits it,
+so the audited foundation cannot silently drift (Ch. 13).</p>
+<h2 id="your-first-work-node-end-to-end">0.5 Your first work-node, end
+to end</h2>
+<p>Before the theory, walk the loop once. A <strong>work-node</strong>
+is the smallest unit with a stable public interface and a sufficient
+test surface — <em>not</em> a line-count target. Suppose the node is
+<em>“parse and validate an input record.”</em></p>
+<ol type="1">
+<li><strong>Read the spec / protocol.</strong> What is the interface
+(inputs, outputs, errors), the algorithm, the test cases, the
+performance budget? If something isn’t specified, you’ll make the
+smallest safe assumption and <strong>mark it</strong>
+(<code># ASSUMPTION:</code>), then surface it at handoff. (Ch. 8,
+21)</li>
+<li><strong>Confirm preconditions.</strong> Every upstream node this one
+depends on is already GATES-PASSED. If not, you’re building on sand —
+stop and reorder. (Ch. 12, 16)</li>
+<li><strong>Build it</strong>, composing the frozen units it depends on.
+You do <strong>not</strong> edit those units; you call them. (Ch.
+13)</li>
+<li><strong>Self-verify.</strong> Run the self-debug checklist (control
+flow, types, shapes, edges, overflow) and the self-test checklist
+(smoke, every spec case, boundaries, error cases, a <strong>negative
+test for each guard that fails if the guard is deleted</strong>). (Ch.
+17)</li>
+<li><strong>Run the gates.</strong> One command runs the ladder:
+preconditions → code present → tests → lint → types → honesty linter →
+byte-identity of the frozen set. It writes an immutable log. The
+<em>script</em>, not you, decides pass/fail. (Ch. 16)</li>
+<li><strong>Independent audit.</strong> A different party (person or
+agent) — <em>not</em> you — adversarially reviews the node, tries to
+refute it, confirms each guard’s negative test actually fails when
+mutated, and records a verdict: APPROVED / REVISION / REDESIGN. (Ch. 5,
+18)</li>
+<li><strong>Write the handoff record</strong> — the node’s interface,
+what was tested and what wasn’t, assumptions surfaced, residual risks.
+This is the artifact that makes the node <em>resumable by a
+stranger.</em> (Ch. 27)</li>
+<li><strong>Mark GATES-PASSED and commit.</strong> Only now. Then take
+the next node.</li>
+</ol>
+<p>That is the whole method in miniature. Everything else sharpens one
+of these eight steps or tells you which to skip at a smaller dial.</p>
+<h1 id="part-i-invariants">PART I — INVARIANTS</h1>
+<p><em>These five chapters state things that do not bend with project
+size (only their enforcement does). State them once; the rest of the
+Handbook refers back to them. Each is justified from a deeper principle,
+because a rule you understand you can apply to a case it didn’t
+anticipate.</em></p>
+<h2 id="six-dimensions-of-good-software">1. Six dimensions of good
+software</h2>
+<p>“Good” is not one axis. When someone says code is good or bad, ask
+<em>on which dimension</em> — most disputes are two people optimizing
+different ones. Use these six as a checklist of blind spots, not a
+score.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>The question it asks</th>
+<th>A passing signal</th>
+<th>A failing signal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Structural</strong></td>
+<td>Is it organized so change is local?</td>
+<td>a change touches one module</td>
+<td>a small change ripples everywhere</td>
+</tr>
+<tr>
+<td><strong>Functional</strong></td>
+<td>Does it do the right thing, including at the edges?</td>
+<td>edge cases handled and tested</td>
+<td>“works on the happy path”</td>
+</tr>
+<tr>
+<td><strong>Operational</strong></td>
+<td>Does it behave well in production (perf, resource, failure)?</td>
+<td>degrades gracefully, observable</td>
+<td>mystery failures, no logs</td>
+</tr>
+<tr>
+<td><strong>Evolutional</strong></td>
+<td>Can it be changed and extended safely?</td>
+<td>new feature = additive</td>
+<td>every change is a risk</td>
+</tr>
+<tr>
+<td><strong>Auditable</strong></td>
+<td>Can you tell what it did, and why, after the fact?</td>
+<td>provenance, logs, decision records</td>
+<td>“we think it did X”</td>
+</tr>
+<tr>
+<td><strong>Resistant</strong></td>
+<td>Does it withstand hostile input and partial failure?</td>
+<td>validates, fails closed</td>
+<td>trusts input, fails open</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Cross-walk to the gates.</strong> Each dimension is
+<em>evidenced</em> by a specific gate, so “is it good?” becomes
+checkable: Structural→architecture review + dependency-acyclicity check;
+Functional→tests incl. boundaries; Operational→observability + perf
+budget; Evolutional→composition/byte-identity + contract tests;
+Auditable→provenance/honesty linter + immutable logs; Resistant→security
+review + fail-closed defaults. A dimension with no gate is a dimension
+you are only hoping for.</p>
+</blockquote>
+<p><code>▸ Dial: at Solo, hold all six in your head as a pre-ship checklist. At Large, each maps to an enforced gate.</code></p>
+<h2 id="principles-of-structural-design">2. Principles of structural
+design</h2>
+<p>State design principles as <strong>strong priors you override only
+with a stated reason</strong> — not laws. The reason is usually
+traceable to one tiebreaker: <em>prefer the option that lowers the
+lifetime cost of change.</em></p>
+<ul>
+<li><strong>Separation of concerns.</strong> Each unit has one job and
+one reason to change. <em>Why:</em> coupling is what turns a small
+change into a big one.</li>
+<li><strong>Depend on contracts, not internals.</strong> A module knows
+another’s interface, never its implementation. <em>Why:</em> internals
+must be free to change without breaking callers.</li>
+<li><strong>One writer per fact.</strong> Each piece of data (and each
+fact in the docs) has exactly one owner that may write it; everyone else
+reads or points. <em>Why:</em> two writers is a race and a drift.</li>
+<li><strong>The dependency graph is acyclic.</strong> If A needs B and B
+needs A, you have one tangled thing, not two. <em>Fix:</em> invert a
+dependency (extract the shared contract) until the cycle is gone. This
+is non-negotiable — cycles defeat independent building, testing, and
+reasoning.</li>
+<li><strong>Design for deletion.</strong> Make it easy to remove a
+feature, not just add one. <em>Why:</em> a system you can delete from is
+a system you understand the boundaries of.</li>
+<li><strong>DRY is about knowledge, not characters.</strong>
+De-duplicate a <em>decision</em>; do not unify two things that merely
+look alike today. <em>Honest corollary:</em> a little duplication is
+cheaper than the wrong abstraction — wait until the third occurrence
+before abstracting.</li>
+</ul>
+<p><code>▸ Dial: these are size-independent. The acyclic-graph rule and one-writer-per-fact especially earn their keep as projects grow.</code></p>
+<h2 id="honesty-first-engineering">3. Honesty-first engineering</h2>
+<p><em>This is the invariant most often missing from otherwise-good
+methods, and the one that most distinguishes a trustworthy system. Its
+principle: an invented certainty is worse than an admitted uncertainty,
+because it is negative information — it costs you the bad decision plus
+the search for why.</em> Make these enforceable rules, not virtues.</p>
+<ul>
+<li><strong>Abstain over fabricate.</strong> When no validated method
+covers a case, return an explicit, typed <em>“not handled”</em> result
+carrying a <strong>reason, a quantified cause, and a ranked next-best
+action</strong> — never a silent failure, a default that pretends, or an
+invented number. Abstention is a first-class result, designed for, not
+an error path.</li>
+<li><strong>No bare numbers.</strong> Every quantitative output carries
+its provenance and uncertainty (where it came from, under what
+conditions, how sure). Enforce it with a linter so an un-provenanced
+number cannot ship.</li>
+<li><strong>No unmeasured claims.</strong> Do not assert a performance,
+accuracy, or saving figure until it is measured on the real system.
+Figures inherited from elsewhere or projected are labelled
+<em>“projected, not measured.”</em></li>
+<li><strong>Condition-bound labels.</strong> A result is valid only
+within its stated conditions and must not be transferred outside them.
+State the conditions next to the result.</li>
+<li><strong>Two-axis trust.</strong> Rate each input/datum on two
+independent axes — <em>how strong the evidence is</em> × <em>how
+authoritative the source is</em> — and allow only
+strong-evidence-from-an-authoritative-source to be a silent production
+default. Everything weaker is opt-in with conspicuous uncertainty.</li>
+<li><strong>Decomposed decisions.</strong> Rank options on a transparent
+multi-criteria profile, never a single opaque score; a near-tie (within
+the uncertainty band) resolves to <em>escalate / get more evidence</em>,
+not a forced pick.</li>
+<li><strong>Never claim a test passed that was not run.</strong> Report
+what was tested, what was not, and what risk remains. (This applies
+identically to humans and AI agents; it is a professional obligation,
+and Ch. 18 makes it auditable.)</li>
+</ul>
+<p><code>▸ Dial: at Solo, these are habits (&quot;don&#39;t lie to future-you&quot;). At Large, each is a gate: an un-provenanced number or an unmeasured claim fails the audit.</code></p>
+<h2 id="governance-and-precedence">4. Governance and precedence</h2>
+<p>A project of any size benefits from <strong>one document that is
+allowed to say no.</strong> Above a certain size, that document becomes
+<em>governance-as-code</em>.</p>
+<ul>
+<li><strong>The Constitution</strong> states scope, objectives, and the
+non-negotiable rules as numbered <strong>Articles</strong> — affirmative
+<strong>mandates</strong> (“MUST”) and <strong>prohibitions</strong>
+(“MUST NOT”). It changes only by recorded amendment.</li>
+<li><strong>Compile rules to gates.</strong> Most Articles map to an
+automated check. An Article with no enforcing gate is a <em>known gap,
+tracked openly</em> (with an owner) — never a rule you merely hope
+holds. This single practice is what turns principles into
+properties.</li>
+<li><strong>Precedence resolves conflict.</strong> State the chain
+explicitly: <strong>Constitution → Architecture → Engineering plan →
+Dashboard → implementation.</strong> When two artifacts disagree, the
+higher wins, and the lower is corrected — silently overriding upward is
+forbidden.</li>
+<li><strong>Honesty invariants (Ch. 3) live here</strong>, as Articles,
+so they have teeth.</li>
+</ul>
+<p><code>▸ Dial: at Solo, the &quot;Constitution&quot; is three bullet points at the top of the README. At Large, it is a governed document whose Articles are enumerated and gate-mapped, and whose amendments are versioned.</code></p>
+<h2 id="independence-and-adversarial-verification">5. Independence and
+adversarial verification</h2>
+<p>The most load-bearing quality practice in this Handbook, stated as a
+principle: <strong>evidence from a party trying to refute a claim is far
+stronger than evidence from the party that made it.</strong>
+Self-certification is the weakest possible verification.</p>
+<ul>
+<li><strong>Verifier ≠ author.</strong> The party that audits a unit
+must not be the party that built it. Record both; an
+<code>author == verifier</code> state <strong>fails the gate.</strong>
+This holds for code review, for node audits, and for milestone
+sign-offs.</li>
+<li><strong>The audit is adversarial.</strong> The verifier’s job is to
+<em>refute</em> the node — find the input that breaks it, the case it
+abstains on wrongly, the guard that doesn’t guard — not to bless it. A
+verdict is explicit: APPROVED / REVISION-REQUIRED / REDESIGN.</li>
+<li><strong>Guards must be proven able to fail (mutation
+testing).</strong> Every safety-critical guard (“firewall”) ships a
+<strong>pre-declared negative test that fails if the guard is deleted or
+broken.</strong> A guard whose removal breaks no test is not trusted —
+it is decoration. (Ch. 17 operationalizes this.)</li>
+<li><strong>Independence survives handoffs.</strong> A single person or
+agent must not become both author and verifier of the same unit across a
+context reset, a session boundary, or a compaction. The record of
+who-built-what persists with the artifact, not in someone’s memory.</li>
+<li><strong>Diverse lenses beat redundant ones.</strong> When several
+verifiers are warranted, give them <em>different</em> angles
+(correctness, security, does-it-reproduce) rather than the same
+checklist repeated; diversity catches failure modes redundancy cannot.
+(Ch. 9, 18.)</li>
+</ul>
+<p><code>▸ Dial: at Solo, you are both author and verifier — so verify on a different day, against the spec not the code, and mutation-check your guards. At Small, reviewer≠author on protected code. At Large, independence is recorded and gate-enforced, and survives resets.</code></p>
+<h1 id="part-ii-plan-before-you-code">PART II — PLAN BEFORE YOU
+CODE</h1>
+<p><em>Planning is the cheapest place on the cost curve. These chapters
+produce the artifacts the build loop consumes — and they are themselves
+built to pass the takeover test.</em></p>
+<h2 id="requirements-and-traceability">6. Requirements and
+traceability</h2>
+<p>You cannot build the right thing if “right” is undefined. Capture
+requirements so they are <strong>testable, prioritized, and
+traceable.</strong></p>
+<ul>
+<li><strong>Testable.</strong> Each requirement implies an observable
+check. “Fast” is not a requirement; “responds within 200 ms at the 95th
+percentile under N concurrent users” is. If you can’t write its test,
+you can’t tell when it’s met.</li>
+<li><strong>Prioritized.</strong> Distinguish <em>must / should /
+could.</em> Scope is the variable you control; without priorities you
+cannot cut.</li>
+<li><strong>Traceable.</strong> Every requirement traces forward to the
+module(s) that satisfy it and the test(s) that prove it; every module
+traces back to a requirement. An untraceable module is either
+gold-plating or a missing requirement — find out which.</li>
+<li><strong>Bound the unknowns.</strong> Requirements you cannot yet pin
+become explicit <em>spikes</em> (Ch. 11) — time-boxed investigations
+that retire risk — not vague promises.</li>
+</ul>
+<p><code>▸ Dial: at Solo, a prioritized bullet list with a one-line acceptance check each. At Large, a traceability matrix that the architecture and tests are validated against.</code></p>
+<h2 id="the-four-document-foundation-and-the-single-source-of-truth">7.
+The four-document foundation and the single source of truth</h2>
+<p>Consolidate the project’s knowledge into <strong>four documents with
+one job each and no overlap</strong>, sitting over <strong>one
+machine-readable source of truth.</strong> This structure is what makes
+a project navigable, drift-proof, and take-over-able.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Document</th>
+<th>Its one job (and altitude)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Constitution</strong></td>
+<td><em>Why / what</em> — scope, objectives, the governing principles
+and Articles (Ch. 4). The highest authority.</td>
+</tr>
+<tr>
+<td><strong>Architecture</strong></td>
+<td><em>How it is built</em> — module responsibilities, interfaces, the
+dependency graph, data ownership, trust boundaries, the non-functional
+budget, and how these realize the Constitution.</td>
+</tr>
+<tr>
+<td><strong>Engineering plan</strong></td>
+<td><em>How to build it, in what order, under what gates</em> — the
+build sequence, waves, quality gates, milestone control.</td>
+</tr>
+<tr>
+<td><strong>Dashboard</strong></td>
+<td><em>Current state</em> — what is built, what is validated, what is
+pending, the risks and their mitigations.</td>
+</tr>
+</tbody>
+</table>
+<p>Four rules keep this foundation honest:</p>
+<ol type="1">
+<li><strong>One fact, one owner.</strong> A fact is <em>defined</em> in
+exactly one document; the others point to it. Duplicated content is a
+future-drift hazard — the thing the method exists to prevent. (When two
+documents must mention the same thing, one owns the definition and the
+other links.)</li>
+<li><strong>A machine-readable single source of truth.</strong> The
+build’s dependency graph (nodes, dependencies, waves, ownership) lives
+in a structured file (e.g. a <code>build_graph</code> /
+<code>deps</code> file). The human documents and the gate-runner tool
+are <strong>generated from or validated against it</strong> — so the
+prose and the tooling cannot disagree.</li>
+<li><strong>Superseded, not deleted.</strong> When material is replaced,
+move it to a <code>superseded/</code> archive with a mapping index, so
+historical provenance and old cross-references still resolve. You never
+lose the record of why.</li>
+<li><strong>Precedence is stated</strong> (Ch. 4), so a reader knows
+which document wins.</li>
+</ol>
+<blockquote>
+<p><strong>Decision capture.</strong> Record consequential decisions as
+immutable, numbered <strong>Architecture Decision Records
+(ADRs)</strong> — context, decision, consequences, alternatives rejected
+— and supersede (never edit) them. Keep a lightweight
+<strong>decision/why-log</strong> for the rationale that code and
+version history cannot hold. This is the memory that survives people
+leaving.</p>
+</blockquote>
+<p><code>▸ Dial: at Solo, the Constitution and Architecture can be one short file; the Dashboard is a TODO list; the &quot;source of truth&quot; is a single dependency list you keep by hand. At Large, all four are full, the source-of-truth file is authoritative, and the documents are validated against it in CI.</code></p>
+<h2 id="architecture-and-design-discipline">8. Architecture and design
+discipline</h2>
+<p>Architecture is decomposition into units that can be built, tested,
+and reasoned about independently. The deliverable is concrete, not a
+diagram for its own sake.</p>
+<ul>
+<li><strong>Decompose along seams</strong> — the natural lines where
+data transforms, decisions are made, or responsibilities change. A good
+seam minimizes the interface across it.</li>
+<li><strong>The module table</strong> is the architectural core, and it
+is the human-readable face of the source-of-truth file: each module with
+its <em>responsibility, public interface, what it depends on, its size
+estimate, and its test tier.</em> This table generates the build order
+and the dependency graph.</li>
+<li><strong>Interfaces are contracts.</strong> Specify inputs, outputs,
+errors, and invariants at the boundary. Callers depend on the contract;
+the implementation is free behind it.</li>
+<li><strong>One writer per datum.</strong> Each piece of state has
+exactly one module allowed to write it (Ch. 2). This is the difference
+between a system and a pile of shared mutable state.</li>
+<li><strong>Put trust boundaries on the diagram.</strong> Mark every
+line where data crosses from less-trusted to more-trusted (network, user
+input, third-party). These are where validation and security live (Ch.
+23).</li>
+<li><strong>A non-functional budget.</strong> Turn non-functional
+requirements (latency, memory, cost, throughput) into <em>checkable
+numbers per module</em>, so “is it fast enough?” is a gate, not an
+argument.</li>
+</ul>
+<p><code>▸ Dial: at Solo, the module table is a few rows in your head or a comment block. At Large, it is generated from the source of truth, and the audit (Ch. 18) checks the decomposition.</code></p>
+<h2 id="multi-lens-design-review">9. Multi-lens design review</h2>
+<p>Before committing to a design — <em>before any code</em> — review it
+through <strong>multiple independent expert lenses in parallel.</strong>
+This is the cheapest adversarial verification there is, run at the
+cheapest point on the cost curve.</p>
+<ul>
+<li><strong>Pick lenses for the project’s risks</strong> — e.g. a
+feasibility/correctness lens, a usability/operability lens, a security
+lens, a cost lens. Each reviewer works <em>independently</em> and
+produces a verdict; they do not converge in a meeting first (that
+launders disagreement into groupthink).</li>
+<li><strong>Surface and reconcile conflicts explicitly.</strong> Where
+lenses disagree, that is signal — resolve it in the design, and record
+the resolution (an ADR).</li>
+<li><strong>Revise before building.</strong> The output is a revised
+design plus a list of resolved questions. A design that survives
+independent skeptics is worth building; one that hasn’t been tried is a
+hypothesis.</li>
+<li><strong>Synthesis is a distinct step</strong> (Ch. 18): merging
+independent reviews is its own pass, not an averaging.</li>
+</ul>
+<p><code>▸ Dial: at Solo, get one outside lens on the risky core (a colleague, or a different AI agent prompted to refute). At Large, run parallel independent lenses and reconcile before the wave plan is frozen.</code></p>
+<h2 id="estimation-economy-and-model-tier-selection">10. Estimation,
+economy, and model-tier selection</h2>
+<p>Estimate to <strong>make trade-offs visible, not to predict the
+future.</strong> Treat effort as a first-class engineering variable.</p>
+<ul>
+<li><strong>Estimate in ranges, three-point.</strong> Best / likely /
+worst. A point estimate is a false certainty (Ch. 3); a range shows the
+risk and tells you where to spike.</li>
+<li><strong>Build / buy / borrow.</strong> Decide by one question:
+<em>is this our differentiator?</em> Build what is; buy or borrow what
+isn’t. Re-implementing a solved, non-differentiating problem is the most
+common self-inflicted cost.</li>
+<li><strong>Technical debt is a ledger, not a sin.</strong> Taking a
+shortcut is sometimes correct — but you must <strong>record it, price it
+(interest = the cost it adds to every future change), and schedule
+repayment.</strong> Unrecorded debt is the kind that bankrupts.</li>
+<li><strong>Model-tier economy (for AI-assisted work).</strong> When
+agents do the work, match the model/effort tier to the task: the most
+capable models for design, audit, and novel/high-risk nodes; lighter,
+cheaper models for boilerplate and routine transforms. <strong>Document
+the choice</strong> — tier selection is an estimation decision and
+belongs in the record. The principle is the same as build/buy/borrow:
+spend the expensive resource only where decision value justifies it.
+(Ch. 26.)</li>
+</ul>
+<p><code>▸ Dial: every project has this chapter; only the formality changes. At Solo, a mental range and a one-line debt note. At Large, three-point estimates per node, a debt ledger, and a documented tier per node.</code></p>
+<h2 id="risk-is-the-steering-wheel">11. Risk is the steering wheel</h2>
+<p>Risk is not a register you file and forget; it is how you decide
+<strong>what to build first.</strong></p>
+<ul>
+<li><strong>Schedule the riskiest, least-understood thing
+first</strong>, while failure is still cheap (Ch. 0.2). If the hard part
+can’t work, you want to learn that in week one, not month three.</li>
+<li><strong>Spike to retire risk.</strong> A spike is a time-boxed,
+throwaway investigation whose only output is <em>knowledge</em> — does
+the approach work, what is the real constraint. It is not production
+code and is not held to the same gates; it is held to “did we learn the
+answer?”</li>
+<li><strong>A live risk register</strong> lists each risk with its
+severity, its owner, and its mitigation. It is part of the Dashboard,
+and it drives the wave order (Ch. 14).</li>
+<li><strong>Re-evaluate the dial.</strong> As risk is retired or stakes
+grow, the rigor profile (Ch. 0.3) may change. Record it.</li>
+</ul>
+<p><code>▸ Dial: at every size, &quot;do the scary part first&quot; is the highest-leverage scheduling rule in this book.</code></p>
+<h1 id="part-iii-the-build-loop">PART III — THE BUILD LOOP</h1>
+<p><em>This is the execution spine: one small unit of work, run through
+a locked, gated, independent, monotonic cadence, scheduled in waves. It
+is the same loop the orientation showed on one page (§0.4) — now in
+detail.</em></p>
+<h2 id="the-work-node-lifecycle-and-the-locked-cadence">12. The
+work-node lifecycle and the locked cadence</h2>
+<p>A <strong>work-node</strong> is the atom of work: the smallest unit
+with one stable public interface and a sufficient test surface.
+“Sufficient” — not a line count — is the size rule: at least one test
+per public function and one per hard guard, plus its audit and its
+traceability. A node may be one file or a small package; size is only a
+scheduling estimate, never a definition of done.</p>
+<p>Every node moves through an explicit <strong>state machine</strong>,
+and the states are facts, not opinions:</p>
+<pre><code>NOT-STARTED → IN-PROGRESS → CODE-READY → UNDER-VERIFICATION → GATES-PASSED → ACCEPTED
+                                                                    │
+                                  (fix ≤ 3 rounds, else → REDESIGN) ┘</code></pre>
+<p>Three hard rules make the machine trustworthy:</p>
+<ol type="1">
+<li><strong>No skipping.</strong> A node cannot reach GATES-PASSED
+without passing every gate in order (Ch. 16).</li>
+<li><strong>Only the tool promotes.</strong> A human (or agent) never
+hand-edits a node’s status to “passed.” The gate-runner writes status
+from the actual result; a hand-edit is a violation, not a shortcut. The
+Dashboard is <em>read-only</em> to people.</li>
+<li><strong>Violations block progress.</strong> A failed gate stops the
+node; you fix the cause and re-run. Cap the fix loop at <strong>three
+rounds</strong> — if a node isn’t accepted after three, the problem is
+the design, not the code: escalate to REDESIGN (back to Ch. 8).</li>
+</ol>
+<p><strong>The locked cadence</strong> — identical for every node, which
+is what makes the project predictable and resumable:</p>
+<blockquote>
+<p><strong>build → mechanizable gates → independent audit → record the
+result → mark GATES-PASSED → commit → next node</strong></p>
+</blockquote>
+<ul>
+<li><strong>build</strong> — implement the node, composing frozen
+dependencies (Ch. 13), marking every assumption (Ch. 21).</li>
+<li><strong>mechanizable gates</strong> — the verification ladder (Ch.
+16), run by one script, all green.</li>
+<li><strong>independent audit</strong> — a verifier who is <em>not</em>
+the author adversarially reviews it (Ch. 5, 18) and records a
+verdict.</li>
+<li><strong>record</strong> — the gate log and the audit verdict are
+written to durable, immutable artifacts.</li>
+<li><strong>commit</strong> — one coherent commit per node, after (never
+before) it is GATES-PASSED.</li>
+</ul>
+<p><code>▸ Dial: at Solo, the &quot;independent audit&quot; is you, on a different day, reading the spec not the code, mutation-checking the guards. At Large, it is a different person/agent, recorded, with an enforced author≠verifier check that survives session boundaries.</code></p>
+<h2 id="compose-dont-edit-byte-identity-discipline">13. Compose, don’t
+edit: byte-identity discipline</h2>
+<p>This is the property that lets a large build grow without rotting:
+<strong>new work composes already-approved (“frozen”) units; it never
+edits them.</strong></p>
+<ul>
+<li><strong>Frozen means frozen.</strong> Once a node is ACCEPTED, its
+source is a fixed foundation. A later node that needs its behavior
+<em>calls</em> it; it does not reach in and change it. If you genuinely
+need different behavior, you add a new node that composes the old one —
+you do not mutate the audited artifact.</li>
+<li><strong>Verify it mechanically.</strong> The discipline is
+checkable, not aspirational: the <code>git diff</code> on every frozen
+file must be <strong>empty (byte-identical)</strong>, and a lock-step
+check confirms the frozen set’s hashes are unchanged at each increment.
+If a frozen file changed, the gate fails.</li>
+<li><strong>Why it matters.</strong> This makes the build
+<strong>monotonic</strong> (each increment only adds) and
+<strong>regression-safe</strong> (an audited foundation cannot silently
+drift out from under everything built on it). It is what makes “we
+verified node N” still true at node N+50. It also makes review trivial:
+the diff is <em>only</em> the new work.</li>
+</ul>
+<blockquote>
+<p><strong>The composition test, per node:</strong> □ I edited only new
+files. □ <code>git diff</code> on every frozen file I depend on is
+empty. □ The frozen-set hash in the gate log is unchanged.</p>
+</blockquote>
+<p><code>▸ Dial: at Solo, optional — but freezing interfaces at milestones still pays. At Small, freeze at milestone boundaries. At Large, enforce byte-identity on every increment; it is the backbone that lets many hands (and agents) build in parallel safely.</code></p>
+<h2 id="build-in-waves-over-the-dependency-graph">14. Build in waves
+over the dependency graph</h2>
+<p>Schedule the nodes from the dependency graph (the single source of
+truth, Ch. 7), not from a wish list.</p>
+<ul>
+<li><strong>A wave is a set of nodes with no dependencies on each
+other</strong> — they can be built in parallel. Wave <em>k+1</em> begins
+only when wave <em>k</em> has fully converged (every node
+GATES-PASSED).</li>
+<li><strong>The convergence gate is real.</strong> “We’ll finish that
+one later and move on” turns a checkpoint into a comment. A wave
+boundary that you cross with a red node is not a wave boundary.</li>
+<li><strong>Order within the freedom the graph allows by risk</strong>
+(Ch. 11): pull the scary, least-understood nodes earlier.</li>
+<li><strong>Derive the wave plan; don’t hand-draw it.</strong> Because
+the graph is machine-readable, the waves, the critical path, and the
+parallelism are computed from it — and stay correct when the graph
+changes.</li>
+</ul>
+<p><strong>Milestone sign-off</strong> is the hard serial gate between
+phases, and it is a <strong>counted checklist</strong>, not a feeling:
+e.g. <em>“all N nodes in this milestone GATES-PASSED; the frozen
+foundation is byte-identical; every safety guard re-derived and
+mutation-confirmed; the honesty linter is green; the source-of-truth
+file and the docs reconcile.”</em> Enumerate the criteria and check them
+off; record how many of how many passed.</p>
+<p><code>▸ Dial: at Solo, the &quot;graph&quot; is in your head and the build is linear. At Large, waves are derived from the source of truth, the critical path is explicit, and milestone sign-offs are counted and recorded.</code></p>
+<h2 id="built-is-not-validated-honest-status">15. Built is not
+validated: honest status</h2>
+<p>The most common honest-looking lie in software status is letting
+<strong>“the build passed its gates”</strong> masquerade as <strong>“the
+work is proven.”</strong> They are different states, and the Dashboard
+must show both.</p>
+<ul>
+<li><strong>GATES-PASSED</strong> means: the code exists, the mechanical
+checks are green, and an independent audit approved it. It is a real,
+earned state — but it is a statement about the <em>artifact</em>, not
+about reality.</li>
+<li><strong>ACCEPTED / VALIDATED</strong> means: the thing it claims has
+been confirmed against the world — the experiment ran, the user accepted
+it, the benchmark measured it, the acceptance criteria were met. This
+closes the loop.</li>
+<li><strong>Track the gap honestly.</strong> A node or milestone can be
+GATES-PASSED with validation still open; say so. Known gaps — including
+a documented-but-not-yet-enforced obligation (an Article without its
+gate yet) — are <em>first-class, tracked items with owners and
+mitigations</em>, not things hidden in someone’s head.</li>
+</ul>
+<blockquote>
+<p><strong>Dashboard columns:</strong> <em>built / gates-passed</em> and
+<em>validated / accepted</em> are separate, and the open-items register
+is visible. “Done” without saying <em>done on which axis</em> is not a
+status.</p>
+</blockquote>
+<p><code>▸ Dial: this distinction matters at every size — the smallest version is two checkboxes per task (&quot;works&quot; / &quot;verified against the real thing&quot;).</code></p>
+<h1 id="part-iv-verify-ship">PART IV — VERIFY &amp; SHIP</h1>
+<p><em>Verification is where honesty (Ch. 3) and independence (Ch. 5)
+become mechanical. The ordering principle is the cost curve applied to
+the pipeline itself: run the cheapest, most-fundamental checks first so
+failures are caught for free.</em></p>
+<h2 id="quality-gates-the-verification-ladder">16. Quality gates: the
+verification ladder</h2>
+<p>A <strong>gate</strong> is an automated check a node must pass to
+advance. The gates form a <strong>ladder, ordered
+cheapest-and-most-fundamental first</strong>, run by <strong>one
+script</strong> that writes an <strong>immutable log</strong>. The
+script — not a person — decides pass/fail.</p>
+<p>A representative ladder (rungs are added or removed by the dial):</p>
+<pre><code> 1. PRECONDITIONS      every upstream dependency is already GATES-PASSED
+ 2. VERIFIER ≠ AUTHOR  the recorded author and verifier differ (Ch. 5)
+ 3. CODE PRESENT       the node&#39;s code and tests exist and import
+ 4. TESTS              the node&#39;s tests pass (Ch. 17)
+ 5. GUARD / MUTATION   each safety guard&#39;s negative test fails when the guard is mutated
+ 6. LINT               style/static checks clean
+ 7. TYPES              type-checker clean
+ 8. HONESTY LINTER     no bare numbers / un-provenanced outputs (Ch. 3)
+ 9. BYTE-IDENTITY      the frozen set is unchanged (Ch. 13)
+10. REGRESSION         the whole suite still passes</code></pre>
+<ul>
+<li><strong>Cheap before expensive.</strong> Precondition and import
+checks (milliseconds) gate the full regression suite (minutes). Fail
+fast, fail cheap.</li>
+<li><strong>One orchestrating script, one immutable log per run</strong>
+— recording, at minimum: the node, the author, the verifier, each
+check’s result, the frozen-set hash, and a timestamp. The log is the
+evidence; it is never edited.</li>
+<li><strong>The gate enforces the invariants.</strong> Independence
+(rung 2), mutation-proven guards (rung 5), honesty (rung 8), and
+byte-identity (rung 9) are not aspirations stated elsewhere — they are
+<em>rungs</em>, so the build cannot proceed without them.</li>
+</ul>
+<p><code>▸ Dial: at Solo, rungs 3-4-6-7-10 you can run locally are enough. At Small, add 5 and 8. At Large, all ten, plus the same script runs in CI (Ch. 20).</code></p>
+<h2 id="testing-including-mutation-confirmed-guards">17. Testing,
+including mutation-confirmed guards</h2>
+<p>Tests are how you push functional defects left. The discipline is
+concrete — a green suite proves nothing if the tests can’t fail.</p>
+<p><strong>The per-node self-test checklist</strong> (run before you
+call a node code-ready): - □ <strong>Smoke</strong> — it runs at all on
+a normal input. - □ <strong>Every specified case</strong> — each
+behavior the spec names has a test. - □ <strong>Boundaries</strong> —
+min, max, zero, one, empty, just-over, just-under. - □ <strong>Shape /
+type</strong> — outputs have the right structure, type, and (for numeric
+work) dtype. - □ <strong>Error cases</strong> — each declared error is
+provoked and asserted, including the abstain/“not-handled” path (Ch. 3).
+- □ <strong>Numerical sanity</strong> (if applicable) — explicit
+tolerances (<code>atol</code>/<code>rtol</code>) and fixed seeds; never
+an exact-equality assertion on a float. - □ <strong>Negative guard tests
+(mutation-confirmed)</strong> — for every safety-critical guard, a test
+that <strong>fails if the guard is deleted or broken.</strong> Confirm
+it by actually mutating the guard once and watching the test go red. A
+guard whose removal breaks no test is decoration (Ch. 5). - □
+<strong>Regression snapshot</strong> — the behavior ships <em>with</em>
+its tests, so the next change can’t silently break it.</p>
+<p><strong>The per-section self-debug checklist</strong> (run while
+building): - □ Control flow — every path returns; loops terminate; no
+fall-through. - □ Inputs — types, shapes, null/empty, index bounds
+checked. - □ Numerics — overflow, divide-by-zero, NaN, catastrophic
+cancellation considered. - □ Contract — matches the interface;
+upstream/downstream compatible; side effects intended. - □ Hygiene —
+dead code and unused imports removed; assumptions marked (Ch. 21).</p>
+<ul>
+<li><strong>Right-size the test tier</strong> by the module’s risk (the
+architecture table set this): a pure function needs unit tests; a trust
+boundary needs adversarial and integration tests.</li>
+<li><strong>Coverage measures which lines ran, not whether they were
+checked.</strong> Use it to find <em>untested</em> code, never as a
+quality target — a number you optimize stops measuring what it meant
+(Ch. 28).</li>
+</ul>
+<p><code>▸ Dial: at Solo, smoke + boundaries + a mutation-check on anything dangerous. At Large, the full checklist is the node&#39;s test surface, and the mutation rung is gated.</code></p>
+<h2 id="adversarial-verification-and-synthesis">18. Adversarial
+verification and synthesis</h2>
+<p>Verification is not “read it and nod.” It is an attempt to
+<strong>refute.</strong></p>
+<ul>
+<li><strong>The independent audit (per node).</strong> The verifier (≠
+author, Ch. 5) tries to break the node: the input it mishandles, the
+case it wrongly abstains on or wrongly answers, the guard that doesn’t
+guard. They confirm the guards are mutation-proven. They issue a verdict
+— APPROVED / REVISION-REQUIRED / REDESIGN — with severity-rated
+findings. The author responds with a structured fix report (what
+changed, the regression test added, the result), within the three-round
+limit (Ch. 12).</li>
+<li><strong>A six-dimension audit instrument</strong> (reusable): review
+each node on structure, algorithm/correctness, data flow, performance,
+maintainability, and first-principles soundness, against a fixed report
+template. Make the audit itself a copy-paste artifact (Templates, Part
+IX) so it is consistent across nodes and auditors.</li>
+<li><strong>Adversarial verification of findings (for reviews and
+research).</strong> When the work product is a set of <em>claims</em> (a
+review, an audit, a set of bugs), verify each by trying to
+<strong>refute</strong> it; a claim survives only if it withstands
+refutation. Use <em>diverse</em> refuters (different lenses), not
+redundant ones.</li>
+<li><strong>Synthesis is a distinct pass.</strong> Merging independent
+reviews or parallel agent outputs is its own step — it resolves
+conflicts and keeps the best of each, rather than averaging them into
+mush. Do not skip it; independent outputs that are never synthesized are
+just noise.</li>
+</ul>
+<p><code>▸ Dial: at Solo, adversarial verification is a deliberate &quot;now try to break it&quot; pass, ideally a day later or by a second agent. At Large, it is independent, recorded, multi-lens, and synthesized.</code></p>
+<h2 id="version-control-and-review-as-a-gate">19. Version control and
+review-as-a-gate</h2>
+<p>Version control is the project’s memory and its safety net; review is
+where independence (Ch. 5) meets the everyday.</p>
+<ul>
+<li><strong>Small, coherent commits</strong>, one logical change each,
+with a message that says <em>why</em>, not just <em>what</em>. One node,
+one commit, after it passes (Ch. 12).</li>
+<li><strong>Never commit secrets; never rewrite shared history.</strong>
+These are absolutes, not preferences.</li>
+<li><strong>The pull request is a quality gate, not a
+formality.</strong> Its checklist binds to the verification log: <em>no
+green gate log → no merge.</em> The reviewer is <strong>not</strong> the
+author (the same firewall as everywhere else). The review is adversarial
+(Ch. 18), and its scope is the diff against the base — which, under
+byte-identity (Ch. 13), is <em>only</em> the new work.</li>
+<li><strong>Branch protection encodes the rules</strong> so they can’t
+be skipped under deadline pressure.</li>
+</ul>
+<p><code>▸ Dial: at Solo, commit discipline + self-review of the diff against the spec. At Small/Large, protected branches, reviewer≠author enforced, PR gated on the log.</code></p>
+<h2 id="continuous-integration-and-delivery">20. Continuous integration
+and delivery</h2>
+<p>CI is the gate-runner, automated; CD is shipping with the blast
+radius bounded.</p>
+<ul>
+<li><strong>CI runs the <em>same</em> gate script as local</strong> (Ch.
+16) — not a parallel, weaker set of checks. The thing that says “passed”
+on your machine is the thing that says “passed” in the pipeline. Add the
+heavier rungs here (full regression, security scan, mutation run) that
+are too slow to run on every save.</li>
+<li><strong>Build once, promote the same artifact</strong> through
+environments; never rebuild per stage (a rebuilt artifact is a different
+artifact).</li>
+<li><strong>Ship with a bounded blast radius</strong> — gradual rollout
+/ canary, health checks, and a tested rollback. A deploy you can’t roll
+back is a bet, not a release.</li>
+<li><strong>Migrations are backward-compatible</strong> across a deploy
+(expand, migrate, contract), so a rollback never strands data.</li>
+</ul>
+<p><code>▸ Dial: at Solo, &quot;CI&quot; may be a pre-push hook running the gates. At Large, a pipeline enforcing the full ladder, canary rollout, and automatic rollback on health-check failure.</code></p>
+<h1 id="part-v-build-discipline">PART V — BUILD DISCIPLINE</h1>
+<p><em>Reference-grade craft. These chapters are consulted, not
+memorized; they make the daily work of building a node correct and safe.
+They are deliberately concrete — a practice named without its checklist
+is not yet operable.</em></p>
+<h2 id="coding-standards-and-craftsmanship">21. Coding standards and
+craftsmanship</h2>
+<p>Code is read far more than written, and the next reader may be a
+stranger or an agent. Optimize for them.</p>
+<ul>
+<li><strong>Names are documentation.</strong> A good name removes the
+need for a comment. If you need a comment to say <em>what</em> a thing
+is, rename it; reserve comments for <em>why</em>.</li>
+<li><strong>One job per function, an honest signature.</strong> Inputs
+and outputs reflect what it actually does and touches. Keep functions
+small enough to hold in the head.</li>
+<li><strong>Guard clauses over nesting.</strong> Handle the invalid and
+edge cases up front and return; keep the happy path flat and last.
+Deeply nested conditionals hide the main line.</li>
+<li><strong>Comments explain <em>why</em>, assumptions are
+marked.</strong> Any decision the spec did not dictate gets a
+<code># ASSUMPTION: [reason]</code>. Code that will cross a language,
+platform, or performance boundary gets a <code># MIGRATION:</code> /
+<code># PERF:</code> note. Every marked assumption is surfaced at
+handoff (Ch. 27) — no hidden decisions.</li>
+<li><strong>Consistency is tool-enforced</strong>, not argued. A
+formatter and a linter end the debate; the standard is whatever they
+enforce.</li>
+</ul>
+<blockquote>
+<p><strong>Before I write a non-trivial block:</strong> □ name removes
+the need for a comment □ one job, honest signature □ guard clauses,
+shallow nesting □ spec-undictated decisions marked
+<code># ASSUMPTION:</code> □ boundary-crossing code annotated □ errors
+handled where actionable, never swallowed.</p>
+</blockquote>
+<h2 id="file-zones-and-the-frozen-set">22. File zones and the frozen
+set</h2>
+<p>Organize files by <strong>how dangerous they are to change</strong>,
+so blast radius is visible in the layout. A five-zone scheme:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Zone</th>
+<th>Contains</th>
+<th>Edit rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Red</strong></td>
+<td>core domain, identity, trust, security</td>
+<td>change only with design + independent review</td>
+</tr>
+<tr>
+<td><strong>Yellow</strong></td>
+<td>shared contracts, interfaces, schemas</td>
+<td>change is a versioned, announced event (breaks callers)</td>
+</tr>
+<tr>
+<td><strong>Blue</strong></td>
+<td>feature modules, business logic</td>
+<td>normal development zone</td>
+</tr>
+<tr>
+<td><strong>Green</strong></td>
+<td>tests, fixtures, tooling</td>
+<td>freely editable</td>
+</tr>
+<tr>
+<td><strong>Gray</strong></td>
+<td>generated, vendored, third-party</td>
+<td>never hand-edit; regenerate or re-vendor</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Naming is a convention, enforced</strong> — predictable
+file/module names are how a newcomer (and a search tool, and an agent)
+navigates.</li>
+<li><strong>The frozen set is a layer on top of the zones</strong> (Ch.
+13): once a node is ACCEPTED its files are frozen regardless of zone,
+and byte-identity is checked. Zones say <em>how careful to be</em>;
+frozen says <em>do not touch at all, compose instead.</em></li>
+</ul>
+<blockquote>
+<p><strong>Composition safety check:</strong> □ edited only new (or
+explicitly-unfrozen) files □ frozen files byte-identical □ Yellow-zone
+contract changes are versioned and announced.</p>
+</blockquote>
+<h2 id="security-by-design">23. Security by design</h2>
+<p>The cheapest security is designed in at a boundary; the most
+expensive is bolted on after a breach. Spend roughly <em>thirty minutes
+of deliberate paranoia per trust boundary.</em></p>
+<ul>
+<li><strong>Threat-model each trust boundary</strong> (the lines drawn
+in Ch. 8). A lightweight STRIDE pass — spoofing, tampering, repudiation,
+information disclosure, denial of service, elevation — turns “is it
+secure?” into a list of specific, testable threats.</li>
+<li><strong>Validate at the boundary; reject, don’t
+sanitize-and-hope.</strong> Accept only what matches an explicit
+allowlist/shape; reject the rest. Trying to clean hostile input is a
+losing game against the injection/XSS/SSRF family.</li>
+<li><strong>Authentication ≠ authorization, and default-deny.</strong>
+Knowing <em>who</em> someone is does not say <em>what</em> they may do;
+check both, and deny unless explicitly allowed.</li>
+<li><strong>Secrets, least privilege, supply chain.</strong> Never in
+source; every component gets the minimum access it needs; pin and verify
+third-party dependencies (Gray zone).</li>
+<li><strong>Fail closed.</strong> On error or ambiguity, deny and log —
+never open. A system that fails open is one bug away from no security at
+all.</li>
+<li><strong>The threat list becomes test cases and review
+items</strong>, so security is verified (Ch. 17), not assumed.</li>
+</ul>
+<p><code>▸ Dial: a public-facing or data-handling system runs this at full weight regardless of other dials — failure cost is what sets security rigor, and an exposed boundary is high failure cost by definition.</code></p>
+<h2 id="error-handling-logging-and-observability">24. Error handling,
+logging, and observability</h2>
+<p>You cannot fix what you cannot see, and you cannot operate what you
+cannot observe.</p>
+<ul>
+<li><strong>Three pillars:</strong> <em>logs</em> (what happened),
+<em>metrics</em> (how much/how often), <em>traces</em> (the path through
+the system). Decide what each must capture as you build, not after the
+incident.</li>
+<li><strong>Handle errors where you can act on them.</strong> Catch at
+the layer that can do something meaningful; let the rest propagate to a
+single top-level handler that logs with context and fails closed (Ch.
+23). Never swallow an error to make a test pass.</li>
+<li><strong>Log for the stranger debugging at 3 a.m.</strong> — enough
+context to reconstruct the event, never a secret or raw personal
+data.</li>
+<li><strong>Audit events for consequential actions</strong> — an
+immutable record of who/what/when for anything that changes state or
+makes a decision (this is the Auditable dimension, Ch. 1).</li>
+<li><strong>Blameless post-mortems.</strong> When something fails, the
+target is the <em>cause in the system</em>, never the person; the output
+is a change that makes the class of failure impossible or cheap (push
+the fix left, Ch. 0.2).</li>
+</ul>
+<blockquote>
+<p><strong>No bare numbers, here too</strong> (Ch. 3): a metric or a
+computed output that ships without provenance/uncertainty is an
+un-auditable claim. The honesty linter applies to outputs, not just to
+reports.</p>
+</blockquote>
+<p><code>▸ Dial: at Solo, structured logs + a top-level handler. At Large, the three pillars wired to dashboards and alerts, audit events on every state change.</code></p>
+<h1 id="part-vi-ai-assisted-delivery">PART VI — AI-ASSISTED
+DELIVERY</h1>
+<p><em>The modern multiplier. AI coding agents do not replace the method
+— they make its discipline more necessary, because an agent is fast,
+tireless, and a perfect stranger to your project every single time. The
+good news: everything in Parts I–V was built to be executed by a fresh
+party, so it transfers directly. This part adds what is specific to
+orchestrating agents.</em></p>
+<h2 id="agent-orchestration-and-explicit-roles">25. Agent orchestration
+and explicit roles</h2>
+<p>Treat AI-assisted development as a coordinated <strong>cycle of
+explicit roles</strong>, run one node at a time — the same cadence (Ch.
+12), now with the seats named.</p>
+<ul>
+<li><strong>The roles</strong> (a person or an agent may fill each, but
+the <em>seat</em> is explicit):
+<ul>
+<li><strong>Design authority</strong> — owns the architecture, the
+protocol for each node, the audit, and the verdict. The most senior
+seat.</li>
+<li><strong>Implementer</strong> — builds the node to the protocol,
+self-verifies, hands off.</li>
+<li><strong>Advisor</strong> — supplies domain/scientific/specialist
+judgment on demand.</li>
+<li><strong>Orchestrator</strong> — runs the loop: pre-flight checks,
+role and tier assignment, gate enforcement, handover.</li>
+</ul></li>
+<li><strong>The inner loop:</strong> design the node’s protocol →
+implement → run gates → <strong>independent audit</strong> → fix (≤3
+rounds) → approve → register → next. This is §0.4 with roles
+attached.</li>
+<li><strong>Separation of concerns applies to roles, not just
+modules.</strong> The implementer does not audit its own node; the
+design authority does not also quietly rewrite the implementation. This
+is the verifier≠author firewall (Ch. 5) expressed organizationally — and
+it is <em>why</em> the firewall must survive context resets: a new agent
+session must inherit the record of who-built-what, or independence is
+lost.</li>
+<li><strong>Parallel independent agents where independence is the
+point.</strong> Multi-lens review (Ch. 9), per-finding adversarial
+verification (Ch. 18), large consolidations, and cross-document audits
+(Ch. 29) are run as <em>concurrent, independent</em> agents and then
+<strong>synthesized</strong>. Use them when you need breadth or
+independence; do not use them for a single linear task.</li>
+<li><strong>The orchestrator is accountable for the whole</strong>,
+including knowing when to compress or hand off (Ch. 27).</li>
+</ul>
+<p><code>▸ Dial: at Solo with an agent, you are the orchestrator + design authority and the agent implements; still keep the audit a separate pass. At Large, the seats are distinct agents/people, and the loop is recorded per node.</code></p>
+<h2 id="model-tier-economy">26. Model-tier economy</h2>
+<p>Compute and capability cost money; spend them where decision value
+justifies it (the economy theme, Ch. 10, applied to agents).</p>
+<ul>
+<li><p><strong>Match the tier to the task.</strong> Use the most capable
+models for <strong>design, audit, novel algorithms, and high-risk
+nodes</strong> — the places where a mistake is expensive and judgment
+matters. Use lighter, cheaper, faster models for <strong>boilerplate,
+mechanical transforms, and routine glue.</strong></p></li>
+<li><p><strong>Document the choice.</strong> The tier chosen for a node
+is an estimation decision (Ch. 10) and belongs in the record, so it is
+reviewable and so a pattern of “cheap tier kept failing the audit on
+this kind of node” becomes visible.</p></li>
+<li><p><strong>A worked default table</strong> (adapt to your
+providers):</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Task</th>
+<th>Default tier</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Architecture, full audit, milestone handover, novel/high-risk
+design</td>
+<td>most capable</td>
+</tr>
+<tr>
+<td>Standard node implementation, standard protocol,
+numerical/scientific tests</td>
+<td>mid</td>
+</tr>
+<tr>
+<td>Boilerplate, config, simple assertions, docs polish</td>
+<td>light</td>
+</tr>
+</tbody>
+</table></li>
+<li><p><strong>Never let the cheap tier self-certify high-risk
+work.</strong> Tier economy is bounded by the independence and honesty
+invariants — saving cost by skipping the audit is not an economy, it is
+a deferred failure.</p></li>
+</ul>
+<p><code>▸ Dial: the table is the same at every size; at Large, tier-by-node is recorded and the spend is tracked against the budget (Ch. 10).</code></p>
+<h2 id="context-budget-and-milestone-handover">27. Context budget and
+milestone handover</h2>
+<p>A long project outlives any single working context — a human’s week,
+an agent’s window. Treat continuity as a managed resource, not an
+accident.</p>
+<ul>
+<li><strong>The working-context budget has zones.</strong> Green
+(plenty) → Yellow (assess) → Red (compress now) → Emergency (hand off
+and stop). The rule: <strong>compress or hand off <em>before</em> the
+work that would exhaust the budget, never after</strong> — a context
+that runs out mid-node loses the very state needed to finish it
+safely.</li>
+<li><strong>Milestone handover makes every phase boundary a safe resume
+point.</strong> A handover document is self-contained: current state,
+what is done vs validated, the next task, the decisions and their
+reasons, the open risks. Its acceptance test is the takeover test
+(§0.1): <em>a fresh person or agent can resume from it alone.</em></li>
+<li><strong>The decision/why-log (Ch. 7) is the long memory.</strong>
+Code and version history record <em>what</em> changed; they do not
+record the constraint you discovered, the option you rejected and why,
+or the assumption you are living with. Write those down where the next
+steward will find them.</li>
+<li><strong>Independence survives the handoff (Ch. 5).</strong> Carry
+the author/verifier record across the boundary so the next session
+cannot accidentally let one party become both.</li>
+</ul>
+<blockquote>
+<p><strong>The node handoff record</strong> (the artifact a node
+produces at ACCEPTED, Ch. 12): purpose · public interface · files
+delivered (paths) · <em>tests run vs not-run</em> (the Ch. 17 summary) ·
+assumptions surfaced · performance measured vs budget · residual risks ·
+how to resume.</p>
+</blockquote>
+<p><code>▸ Dial: at Solo, a short &quot;where I left off&quot; note before a break. At Large, formal milestone-handover documents at every phase boundary, and a per-node handoff as the completion artifact.</code></p>
+<h1 id="part-vii-knowledge-measurement-documentation">PART VII —
+KNOWLEDGE, MEASUREMENT &amp; DOCUMENTATION</h1>
+<h2 id="measurements-that-matter">28. Measurements that matter</h2>
+<p>Measure to <strong>steer</strong>, not to decorate. The discipline
+here is mostly about <em>not</em> fooling yourself.</p>
+<ul>
+<li><strong>A few honest metrics beat many vanity ones.</strong>
+Delivery health (lead time, deploy frequency, change-failure rate,
+time-to-restore) tells you about the <em>system</em>; pair them — speed
+without stability is recklessness, stability without speed is
+paralysis.</li>
+<li><strong>Every metric has a target, an owner, and a review
+cadence</strong>, and names the decision or gate it feeds. A metric
+nobody owns and nothing acts on is noise.</li>
+<li><strong>Goodhart’s Law is the governing caution:</strong> <em>when a
+measure becomes a target, it stops being a good measure.</em> Coverage
+optimized to 100% breeds assertion-free tests; velocity optimized breeds
+inflation. Metrics are thermometers, not steering wheels — they tell you
+to look, they do not tell you you’re done.</li>
+<li><strong>Measure built vs validated separately</strong> (Ch. 15). A
+burn-down of “nodes gates-passed” is not a burn-down of “value
+validated.”</li>
+</ul>
+<p><code>▸ Dial: at Solo, two or three metrics you actually look at. At Large, a metrics table with targets/owners/cadence, fed into the Dashboard.</code></p>
+<h2 id="the-documentation-lifecycle-and-the-takeover-test">29. The
+documentation lifecycle and the takeover test</h2>
+<p>Documentation is not a deliverable you write at the end; it is a
+living part of the system, and its definition of done is
+<strong>takeover</strong> (§0.1).</p>
+<ul>
+<li><strong>Consolidate to the canonical set</strong> (the four
+documents, Ch. 7); resist sprawl. Every new document is a new place for
+the truth to drift.</li>
+<li><strong>Keep docs in lock-step with the code.</strong> A doc that
+disagrees with the code is worse than no doc — it actively misleads.
+Update the doc in the same change as the code; under one-fact-one-owner,
+you know exactly which doc.</li>
+<li><strong>Run a cross-document consistency audit.</strong>
+Periodically (and at milestones), an <em>independent</em> pass checks
+the <strong>relationships between documents</strong> — gaps (something
+owned by none), contradictions (two docs disagree), and duplication (two
+docs maintain the same fact) — not just each document in isolation. This
+is the documentation analog of the node audit (Ch. 18), and it is where
+drift is actually caught.</li>
+<li><strong>Front door vs internal spec.</strong> The entry document
+(the README) is written in <strong>plain language for a
+newcomer</strong>: internal codes, IDs, and abbreviations are replaced
+with descriptive phrases, and any code that must remain is introduced by
+a plain description and indexed. Internal specs may use precise codes
+<em>because they carry their own indexes.</em> A reader should never
+meet a context-free code at the front door.</li>
+<li><strong>Superseded, not deleted</strong> (Ch. 7): archive replaced
+material with a mapping, so old references resolve and provenance
+survives.</li>
+</ul>
+<p><code>▸ Dial: at Solo, a README that passes the takeover test and an honest TODO. At Large, the four-document foundation, independent cross-document consistency audits, and the README-front-door discipline.</code></p>
+<h2 id="annex-k-knowledge-base-knowledge-intensive-projects-only">Annex
+K — Knowledge base (knowledge-intensive projects only)</h2>
+<p>Some projects are <em>knowledge-intensive</em> — their hard part is
+not the code but the science, the domain rules, or the evidence behind
+decisions. For these (and only these), add a <strong>knowledge
+base</strong>: a curated, referenced, versioned store of the domain
+facts the software depends on, each carrying its evidence and its
+two-axis trust rating (Ch. 3). It is the upstream source the
+Constitution’s scientific claims derive from. For ordinary software
+projects this annex is <strong>off</strong> — do not impose
+knowledge-base machinery on a project whose knowledge is just “the
+requirements.” (Set by the project type, Ch. 0.3.)</p>
+<h1 id="part-viii-scaling-the-method">PART VIII — SCALING THE
+METHOD</h1>
+<p>The method is one loop shown at three weights. The dial (§0.3) is the
+through-line; this part makes it concrete. Read down your column.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Practice</th>
+<th><strong>Solo / throwaway</strong></th>
+<th><strong>Small / maintained</strong></th>
+<th><strong>Large / critical</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Governance (Ch. 4)</strong></td>
+<td>3 bullets atop the README</td>
+<td>a short Constitution</td>
+<td>numbered Articles compiled to gates; precedence chain</td>
+</tr>
+<tr>
+<td><strong>Documents (Ch. 7)</strong></td>
+<td>one note (why+how) + a TODO</td>
+<td>the four docs, light</td>
+<td>four docs over a machine-readable source of truth, validated in
+CI</td>
+</tr>
+<tr>
+<td><strong>Source of truth (Ch. 7)</strong></td>
+<td>a dependency list in your head</td>
+<td>a hand-kept graph file</td>
+<td>authoritative graph file; docs + gate-runner generated/validated
+from it</td>
+</tr>
+<tr>
+<td><strong>Node cadence (Ch. 12)</strong></td>
+<td>build → local gates → commit</td>
+<td>full cadence, self-audit</td>
+<td>full cadence, <strong>independent</strong> audit, recorded</td>
+</tr>
+<tr>
+<td><strong>Independence (Ch. 5)</strong></td>
+<td>verify on a different day; mutation-check guards</td>
+<td>reviewer ≠ author on protected code</td>
+<td>author≠verifier gate-enforced, survives resets</td>
+</tr>
+<tr>
+<td><strong>Byte-identity (Ch. 13)</strong></td>
+<td>optional</td>
+<td>freeze at milestones</td>
+<td>enforced every increment</td>
+</tr>
+<tr>
+<td><strong>Waves (Ch. 14)</strong></td>
+<td>linear</td>
+<td>waves where parallelism pays</td>
+<td>derived from the graph; counted milestone sign-offs</td>
+</tr>
+<tr>
+<td><strong>Design review (Ch. 9)</strong></td>
+<td>one outside lens on the risky core</td>
+<td>2 lenses on the design</td>
+<td>parallel independent lenses + adversarial verification +
+synthesis</td>
+</tr>
+<tr>
+<td><strong>Honesty gates (Ch. 3)</strong></td>
+<td>habits</td>
+<td>linted</td>
+<td>linted + two-axis trust + typed abstention, gate-enforced</td>
+</tr>
+<tr>
+<td><strong>Verification ladder (Ch. 16)</strong></td>
+<td>the rungs you can run locally</td>
+<td>+ guards + honesty linter</td>
+<td>all rungs, same script in CI</td>
+</tr>
+<tr>
+<td><strong>AI delivery (Part VI)</strong></td>
+<td>you orchestrate, agent implements, separate audit pass</td>
+<td>roles named; model-tier per node</td>
+<td>distinct role-agents; tier recorded; milestone handovers</td>
+</tr>
+<tr>
+<td><strong>Status (Ch. 15)</strong></td>
+<td>“works / verified” checkboxes</td>
+<td>built vs validated columns</td>
+<td>built/validated split + open-gap register with owners</td>
+</tr>
+<tr>
+<td><strong>Docs (Ch. 29)</strong></td>
+<td>README passes the takeover test</td>
+<td>docs lock-step with code</td>
+<td>+ independent cross-document consistency audits</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The rule of the dial:</strong> start at the lightest profile
+the <em>failure cost</em> permits, set it in the Constitution on day
+one, and re-evaluate at each milestone. Raising the dial as stakes grow
+is routine; lowering it requires a recorded decision. Never run
+heavyweight ceremony on a throwaway, and never run a critical system on
+Solo discipline.</p>
+<h1 id="part-ix-reference">PART IX — REFERENCE</h1>
+<h2 id="r1.-methodology-patterns-named-reusable-process-modules">R1.
+Methodology patterns (named, reusable process modules)</h2>
+<p>These are the reusable <em>process</em> building blocks this Handbook
+is built from — name them so teams can refer to them. For each: when to
+apply, what it costs, how to verify it’s working.</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>What it is</th>
+<th>Apply when</th>
+<th>Cost</th>
+<th>Verify by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Governance-as-code</strong></td>
+<td>Constitution of numbered MUST/MUST-NOT Articles, each compiled to a
+gate or logged as an open gap; precedence chain (Ch. 4)</td>
+<td>failure cost is Costly+ or many contributors</td>
+<td>a governed document + gate wiring</td>
+<td>every Article maps to a gate or a tracked gap</td>
+</tr>
+<tr>
+<td><strong>Four-document foundation + single source of
+truth</strong></td>
+<td>4 docs, one-fact-one-owner, over a machine-readable graph;
+superseded-not-deleted (Ch. 7)</td>
+<td>any maintained project</td>
+<td>discipline; tooling at Large</td>
+<td>docs reconcile with the graph; no duplicated fact</td>
+</tr>
+<tr>
+<td><strong>Gate-driven node cadence</strong></td>
+<td>build→gates→audit→record→pass→commit, locked (Ch. 12, 16)</td>
+<td>every project (the atom)</td>
+<td>a gate-runner script</td>
+<td>the script, not a person, marks status</td>
+</tr>
+<tr>
+<td><strong>Verifier≠author firewall + mutation-confirmed
+guards</strong></td>
+<td>independent adversarial audit; guards proven able to fail (Ch. 5,
+17, 18)</td>
+<td>any node with a safety-critical guard</td>
+<td>a second party; a mutation step</td>
+<td>author≠verifier recorded; deleting a guard reddens a test</td>
+</tr>
+<tr>
+<td><strong>Composition / byte-identity</strong></td>
+<td>compose frozen units, never edit; empty-diff check (Ch. 13)</td>
+<td>incremental builds that must stay regression-safe</td>
+<td>freeze discipline; a diff check</td>
+<td>frozen-set hash unchanged each increment</td>
+</tr>
+<tr>
+<td><strong>Waves over a DAG + counted sign-off</strong></td>
+<td>parallel-within-wave, hard convergence, enumerated milestone
+checklist (Ch. 14)</td>
+<td>multi-node builds with parallelism</td>
+<td>a dependency graph</td>
+<td>waves derived from the graph; sign-off counted</td>
+</tr>
+<tr>
+<td><strong>Multi-lens review + adversarial verification +
+synthesis</strong></td>
+<td>independent lenses before; refutation after; a distinct merge (Ch.
+9, 18)</td>
+<td>consequential designs and claim-producing work</td>
+<td>several reviewers/agents</td>
+<td>a finding survives only if it withstands refutation</td>
+</tr>
+<tr>
+<td><strong>Honesty-first engineering</strong></td>
+<td>abstain over fabricate; no bare numbers; no unmeasured claims;
+condition-bound; two-axis trust (Ch. 3)</td>
+<td>any system that emits quantitative or decision output</td>
+<td>a linter + typed abstention</td>
+<td>un-provenanced/unmeasured output fails the gate</td>
+</tr>
+<tr>
+<td><strong>Agent orchestration + model-tier economy</strong></td>
+<td>named roles; design→implement→audit→fix→approve; tier matched to
+task (Ch. 25, 26)</td>
+<td>AI-assisted work</td>
+<td>an orchestrator + a tier policy</td>
+<td>tier recorded per node; roles separated</td>
+</tr>
+<tr>
+<td><strong>Context budget + milestone handover</strong></td>
+<td>green/yellow/red budget; handover as a resume point (Ch. 27)</td>
+<td>work longer than one context</td>
+<td>a handover template</td>
+<td>a fresh party resumes from the artifact alone</td>
+</tr>
+<tr>
+<td><strong>Documentation lifecycle + takeover test</strong></td>
+<td>consolidate → cross-doc consistency audit → lock-step; front-door
+readability (Ch. 29)</td>
+<td>any maintained project</td>
+<td>an audit pass</td>
+<td>a newcomer becomes productive from docs alone</td>
+</tr>
+<tr>
+<td><strong>Built-vs-validated status</strong></td>
+<td>separate gates-passed from accepted; track open gaps (Ch. 15)</td>
+<td>any project that reports status</td>
+<td>two columns</td>
+<td>no “done” without saying <em>on which axis</em></td>
+</tr>
+</tbody>
+</table>
+<h2 id="r2.-implementation-patterns-code-idioms">R2. Implementation
+patterns (code idioms)</h2>
+<p>Reusable <em>code</em> skeletons (distinct from the process patterns
+above; keep an organization-specific cookbook): input
+<strong>normalization</strong> with the divide-by-zero/empty guard;
+<strong>idempotency</strong> keyed by a stable id;
+<strong>circuit-breaker + timeout</strong> around a flaky dependency; a
+uniform <strong>audit-event</strong> shape; a typed
+<strong>result/abstention</strong> object (reason + cause +
+next-best-action). These live near the code; the Handbook only points at
+them.</p>
+<h2 id="r3.-common-pitfalls-and-the-gate-that-prevents-each">R3. Common
+pitfalls (and the gate that prevents each)</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Pitfall</th>
+<th>Prevented by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>“Done” too early (code written ≠ verified ≠ validated)</td>
+<td>the state machine + built-vs-validated (Ch. 12, 15)</td>
+</tr>
+<tr>
+<td>Happy-path-only testing</td>
+<td>the self-test checklist: boundaries + error cases (Ch. 17)</td>
+</tr>
+<tr>
+<td>A green suite that can’t fail</td>
+<td>mutation-confirmed guards (Ch. 5, 17)</td>
+</tr>
+<tr>
+<td>The author marks their own work passed</td>
+<td>verifier≠author firewall (Ch. 5)</td>
+</tr>
+<tr>
+<td>Fixing symptoms, not causes</td>
+<td>root-cause iron rule; blameless post-mortem (Ch. 24)</td>
+</tr>
+<tr>
+<td>Premature abstraction</td>
+<td>DRY-is-knowledge; wait for the third case (Ch. 2)</td>
+</tr>
+<tr>
+<td>Silent drift between two copies of a fact</td>
+<td>one-fact-one-owner + cross-doc audit (Ch. 7, 29)</td>
+</tr>
+<tr>
+<td>A frozen foundation changing under you</td>
+<td>byte-identity check (Ch. 13)</td>
+</tr>
+<tr>
+<td>An invented number passing as measured</td>
+<td>honesty linter; no-unmeasured-claims (Ch. 3)</td>
+</tr>
+<tr>
+<td>Context exhausted mid-task</td>
+<td>budget zones; compress-before (Ch. 27)</td>
+</tr>
+<tr>
+<td>Heavyweight ceremony on a throwaway</td>
+<td>set the dial (Ch. 0.3)</td>
+</tr>
+<tr>
+<td>A code-name no newcomer understands</td>
+<td>front-door readability (Ch. 29)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="r4.-per-profile-quick-start-checklists">R4. Per-profile
+quick-start checklists</h2>
+<p><strong>Solo / throwaway</strong> □ One note: why + how + the risky
+part. □ Do the scary part first (spike). □ Build → run local gates →
+commit, per unit. □ Mutation-check any dangerous guard. □ README passes
+the takeover test. □ “works / verified” checkboxes.</p>
+<p><strong>Small / maintained</strong> □ Set the dial in a short
+Constitution. □ Four light documents + a dependency list. □ Requirements
+testable + prioritized. □ One outside lens on the design. □ Per-node
+cadence with self-audit; reviewer≠author on protected code. □ Gates
+incl. guards + honesty linter. □ Built-vs-validated columns. □ Milestone
+handover at each phase.</p>
+<p><strong>Large / critical</strong> □ Constitution with Articles
+compiled to gates; precedence chain. □ Four documents over a
+machine-readable source of truth, validated in CI. □ Architecture:
+module table, contracts, data ownership, trust boundaries, NFR budget. □
+Multi-lens review + reconciliation before the wave plan. □ Per-node
+locked cadence with <strong>independent</strong> recorded audit;
+mutation-confirmed guards; byte-identity every increment. □ Waves
+derived from the graph; counted milestone sign-offs. □ Adversarial
+verification + synthesis. □ AI: distinct role-agents, tier recorded,
+milestone handovers. □ Honesty gates enforced. □ Independent
+cross-document consistency audits. □ Built/validated split + open-gap
+register.</p>
+<h2 id="r5.-templates-index">R5. Templates index</h2>
+<p>Copy these from <code>templates/</code> to start a project (each is a
+fill-in-the-blanks artifact): - <strong>Constitution</strong> — scope,
+objectives, the rigor-profile dial, numbered Articles
+(mandates/prohibitions), precedence chain. - <strong>Architecture
+Decision Record (ADR)</strong> — context, decision, consequences,
+alternatives rejected (immutable, numbered). - <strong>Node spec /
+protocol</strong> — interface, algorithm, test cases, performance
+budget, model tier. - <strong>Gate log</strong> — node, author,
+verifier, per-rung result, frozen-set hash, timestamp. - <strong>Node
+handoff record</strong> — the ACCEPTED-state artifact (Ch. 27). -
+<strong>Milestone handover</strong> — current state, done-vs-validated,
+next task, decisions, risks. - <strong>Cross-document consistency
+audit</strong> — gaps / contradictions / duplication findings + verdict.
+- <strong>Dashboard</strong> — milestone/node board with
+built-vs-validated columns + open-gap register.</p>
+<h2 id="r6.-glossary">R6. Glossary</h2>
+<p><strong>Abstention</strong> — a typed “not handled” result carrying
+reason + cause + next-best-action; a first-class result, not an error.
+<strong>ACCEPTED / validated</strong> — confirmed against the world (vs
+<em>gates-passed</em>). <strong>Article</strong> — a numbered
+MUST/MUST-NOT in the Constitution. <strong>Byte-identity</strong> — a
+frozen file’s diff is empty; checked mechanically.
+<strong>Composition</strong> — building by calling frozen units, never
+editing them. <strong>Dial / rigor profile</strong> — the project-size
+setting that turns gates/docs/lenses on or off. <strong>Firewall /
+guard</strong> — a safety-critical check shipped with a
+mutation-confirmed negative test. <strong>Gate</strong> — an automated
+check a node must pass to advance. <strong>GATES-PASSED</strong> — code
+present + mechanical checks green + independent audit approved (vs
+<em>validated</em>). <strong>Handoff / handover</strong> — the artifact
+that makes a node/milestone resumable by a stranger. <strong>Model
+tier</strong> — the capability/cost level of the AI model assigned to a
+task. <strong>Mutation test</strong> — deleting/breaking a guard to
+confirm a test catches it. <strong>Single source of truth</strong> — the
+machine-readable graph the docs and tooling are validated against.
+<strong>Takeover test</strong> — can a fresh party become productive
+from the artifacts alone? <strong>Two-axis trust</strong> — evidence
+strength × source authority. <strong>Verifier≠author</strong> — the
+auditor is never the builder. <strong>Wave</strong> — a set of
+mutually-independent nodes built in parallel. <strong>Work-node</strong>
+— the atom of work: one interface + a sufficient test surface.</p>
+<h2 id="r7.-tool-categories-categories-dont-change-tools-do">R7. Tool
+categories (categories don’t change; tools do)</h2>
+<p>Version control · formatter + linter · type checker · test runner +
+property-testing · <strong>mutation tester</strong> · coverage (as a
+finder, not a target) · <strong>provenance/honesty linter</strong>
+(project-specific) · <strong>frozen-file byte-diff check</strong> ·
+secret scanner · dependency/supply-chain scanner · CI/CD runner ·
+observability (logs/metrics/traces) · the <strong>gate-runner</strong>
+that orchestrates the ladder and writes the immutable log. Choose
+specific tools per stack; keep the categories.</p>
+<hr />
+<h2 id="governing-this-sop-how-the-handbook-itself-iterates">30.
+Governing this SOP (how the Handbook itself iterates)</h2>
+<p>This Handbook is a living document and is governed by its own
+method.</p>
+<ul>
+<li><strong>It is versioned (SemVer)</strong> — MAJOR reverses/removes a
+rule or forces artifact changes; MINOR adds a chapter/pattern/template;
+PATCH clarifies. See <code>CHANGELOG.md</code>.</li>
+<li><strong>Amendments are governed.</strong> A change states <em>what
+changed and why</em>; a change that merely records existing practice is
+labelled a clarification. Substantive changes get an independent read
+before they land (the SOP holds itself to verifier≠author).</li>
+<li><strong>It grows from projects.</strong> After each project, a short
+retrospective asks: <em>what reusable methodology did we learn, what
+pitfall recurred, which practice was ceremony at our size?</em> The
+answers become PATCH/MINOR amendments. Over time this file becomes the
+organization’s development standard and knowledge repository.</li>
+<li><strong>One fact, one owner</strong> applies to the Handbook too: a
+practice is defined in exactly one chapter; the rest cross-reference it.
+Keep it consolidated; resist sprawl.</li>
+<li><strong>The Handbook passes its own takeover test.</strong> If a
+newcomer cannot run a project from it alone, the gap they hit is the
+next amendment.</li>
+</ul>
+<blockquote>
+<p><em>The method is not the point; shipping correct, economical,
+trustworthy software that someone else can carry forward is the point.
+The method is just how we make that repeatable — and how we keep getting
+better at it.</em></p>
+</blockquote>
+</body>
+</html>
